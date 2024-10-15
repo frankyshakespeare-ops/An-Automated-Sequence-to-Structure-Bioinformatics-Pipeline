@@ -57,7 +57,7 @@ The query is searched against NCBI's non-redundant (`nr`) protein database and, 
 - **E-value** - statistical significance of the match; a value near 0 (or ≤ 10⁻⁵⁰) indicates the alignment is essentially certain to reflect true homology rather than chance.
 
 ### Step 3 - Functional domain & signature annotation (EMBL-EBI InterProScan)
-To decouple raw sequence similarity from functional equivalence, the sequence is scanned against curated signature databases (Pfam, PROSITE, PRINTS) via the InterProScan REST API. For the sequence studied here, this independently maps the query to the **Globin fold (PF00042)** — the conserved domain responsible for reversible O₂/CO₂ coordination via a heme (iron-protoporphyrin IX) cofactor.
+To decouple raw sequence similarity from functional equivalence, the sequence is scanned against curated signature databases (Pfam, PROSITE, PRINTS) via the InterProScan REST API. For the sequence studied here, this independently maps the query to the **Globin fold (PF00042)** the conserved domain responsible for reversible O₂/CO₂ coordination via a heme (iron-protoporphyrin IX) cofactor.
 
 ### Step 4 - De novo 3D structural modelling (ESMFold / AlphaFold 3)
 Tertiary structure is predicted directly from the 1D sequence using ESMFold (called live via its REST API in the notebook) and AlphaFold 3 (run externally; its `.cif` output is loaded and visualised here). Output is kept in mmCIF (`.cif`) format rather than the legacy PDB format to avoid PDB's atom/chain record limits. Model confidence is read from the **pLDDT** score; pLDDT > 90 indicates backbone placement of near-crystallographic reliability.
@@ -72,7 +72,7 @@ Having confirmed the wild-type starting point, a Gly24Arg substitution is introd
 The Cα(24)-Cα(25) distance is measured directly on the real wild-type AlphaFold 3 model (native helical spacing ≈ 3.8 Å). A reusable `compute_rmsd()` function (Biopython `Superimposer`) is provided as a correct methodology template for comparing wild-type and mutant coordinate sets once a folded mutant model is available - this comparison is listed as future work, since no independent 3D re-folding of the mutant was performed in this iteration.
 
 ### Step 8 - Structure-based virtual screening & molecular docking (AutoDock Vina)
-The notebook documents the full receptor/ligand preparation and grid-box protocol used for AutoDock Vina docking, and shows, with an illustrative worked example, how a resulting pose table (ranked by predicted binding free energy ΔG, kcal/mol) would be parsed and interpreted — for instance, identifying a candidate acting as a pharmacological chaperone that stabilises the mutant fold and limits pathological aggregation (Heinz body formation). **No ligand library or Vina binary was actually run for this repository's current results.**
+The notebook documents the full receptor/ligand preparation and grid-box protocol used for AutoDock Vina docking, and shows, with an illustrative worked example, how a resulting pose table (ranked by predicted binding free energy ΔG, kcal/mol) would be parsed and interpreted for instance, identifying a candidate acting as a pharmacological chaperone that stabilises the mutant fold and limits pathological aggregation (Heinz body formation). **No ligand library or Vina binary was actually run for this repository's current results.**
 
 ## 4. Synoptic technical matrix
 
